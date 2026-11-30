@@ -1,23 +1,21 @@
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
-  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.0.15"
+  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.2"
   kotlin("plugin.spring") version "2.4.21"
 }
 
-extra["logback.version"] = "1.6.3"
 extra["netty.version"] = "4.2.18.Final"
+
+dependencyManagement {
+  imports {
+    // Keep the telemetry libraries aligned on a release that fixes CVE-2026-118259.
+    mavenBom("io.opentelemetry:opentelemetry-bom:1.68.0")
+  }
+}
 
 configurations {
   testImplementation { exclude(group = "org.junit.vintage") }
-  all {
-    resolutionStrategy.eachDependency {
-      if (requested.group == "io.opentelemetry" && requested.name == "opentelemetry-api") {
-        useVersion("1.62.0")
-        because("CVE-2026-45292: resource allocation without limits, fixed in 1.62.0")
-      }
-    }
-  }
 }
 
 repositories {
@@ -29,9 +27,6 @@ dependencies {
   constraints {
     implementation("org.springframework.retry:spring-retry:2.0.13") {
       because("CVE-2026-41710: resource allocation without limits, fixed in 2.0.13")
-    }
-    implementation("io.opentelemetry:opentelemetry-api:1.68.0") {
-      because("CVE-2026-45292: resource allocation without limits, fixed in 1.62.0")
     }
   }
 
