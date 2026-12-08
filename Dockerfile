@@ -1,5 +1,5 @@
 # Temurin 25.0.5.1+2 contains the fix for CVE-2026-114938.
-ARG BASE_IMAGE=ghcr.io/ministryofjustice/hmpps-eclipse-temurin:25-jre-jammy@sha256:279a21e19d1df8f223df3ce42106053cf8b6dc62c43b687de47d418a1b65e9cc
+ARG BASE_IMAGE=ghcr.io/ministryofjustice/hmpps-eclipse-temurin:25-jre-jammy@sha256:9df345e3cb2eee1c2586e3970e7a7217f15ae458dcb6e37a978cd9efa1d076ee
 FROM --platform=$BUILDPLATFORM ${BASE_IMAGE} AS builder
 
 ARG BUILD_NUMBER
